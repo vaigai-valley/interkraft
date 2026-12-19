@@ -1,0 +1,6 @@
+{
+  "name": "interkraft",
+  "description": "An interior design and spatial styling studio that analyzes room photos, recommends shoppable furniture, and lets you arrange spaces in 2D, 3D preview, and live AR camera mode.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
