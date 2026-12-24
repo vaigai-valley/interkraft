@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   Bookmark,
   Box,
+  Building2,
   Camera,
   LayoutGrid,
   Loader2,
@@ -35,6 +36,8 @@ import { ShopDrawer } from "./components/ShopDrawer";
 import { NewRoomModal } from "./components/NewRoomModal";
 import { PWAInstallButton } from "./components/PWAInstallButton";
 import { OfflineBanner } from "./components/OfflineBanner";
+import { AboutCompanyView } from "./components/AboutCompanyView";
+import { COMPANY_INFO } from "./data/company";
 
 const STORAGE_KEY = "atelier_form_saved_projects_v1";
 
@@ -255,6 +258,7 @@ export default function App() {
     { id: "preview3d", label: "3D Preview", mobileLabel: "3D View", Icon: Box },
     { id: "ar", label: "AR Camera", mobileLabel: "AR Cam", Icon: Camera },
     { id: "shop", label: "Shop List", mobileLabel: "Shop", Icon: ShoppingBag },
+    { id: "about", label: "About", mobileLabel: "About", Icon: Building2 },
   ];
 
   return (
@@ -863,12 +867,41 @@ export default function App() {
             )}
           </div>
         )}
+
+        {/* ABOUT / COMPANY PROFILE VIEW */}
+        {activeView === "about" && (
+          <AboutCompanyView onOpenStudio={() => setActiveView("studio")} />
+        )}
       </main>
 
         <footer className="hidden md:block border-t border-[#171614]/10 mt-12">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 py-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#696660]">
-            <span className="font-editorial text-lg text-[#171614]">interkraft</span>
-            <div className="flex items-center gap-5">
+          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 py-6 flex flex-wrap items-start justify-between gap-6 text-xs text-[#696660]">
+            <div className="space-y-1">
+              <div className="flex items-baseline gap-2.5">
+                <span className="font-editorial text-lg text-[#171614]">
+                  {COMPANY_INFO.legalName}
+                </span>
+                <span className="font-mono text-[11px] text-[#4E5B4C]">
+                  Est. {COMPANY_INFO.foundedYear} · GSTIN: {COMPANY_INFO.gstin}
+                </span>
+              </div>
+              <div>{COMPANY_INFO.tagline}</div>
+              <div>
+                No.2/23, Nehru Street, ThandhaiPeriyar Nagar, Thirumullaivoyul, Chennai – 600 062 ·{" "}
+                <a href={COMPANY_INFO.cellHref} className="hover:text-[#171614]">
+                  {COMPANY_INFO.cell}
+                </a>{" "}
+                ·{" "}
+                <a href={COMPANY_INFO.phoneHref} className="hover:text-[#171614]">
+                  {COMPANY_INFO.phone}
+                </a>{" "}
+                ·{" "}
+                <a href={COMPANY_INFO.emailHref} className="hover:text-[#171614]">
+                  {COMPANY_INFO.email}
+                </a>
+              </div>
+            </div>
+            <div className="flex items-center gap-5 pt-1">
               <button type="button" onClick={() => setActiveView("studio")} className="hover:text-[#171614]">
                 Studio
               </button>
@@ -881,6 +914,9 @@ export default function App() {
               <button type="button" onClick={() => setActiveView("shop")} className="hover:text-[#171614]">
                 Shop List
               </button>
+              <button type="button" onClick={() => setActiveView("about")} className="hover:text-[#171614]">
+                About
+              </button>
             </div>
           </div>
         </footer>
@@ -891,7 +927,7 @@ export default function App() {
         aria-label="Primary mobile navigation"
         className="md:hidden shrink-0 relative z-40 bg-[#F7F6F3] border-t border-[#171614]/10 pb-safe select-none"
       >
-        <div className="grid grid-cols-4 h-16 items-center">
+        <div className="grid grid-cols-5 h-16 items-center">
           {navItems.map(({ id, mobileLabel, Icon }) => {
             const active = activeView === id;
             return (

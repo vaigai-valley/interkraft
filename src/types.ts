@@ -111,4 +111,4 @@ export interface SavedRoomProject {
   updatedAt: number;
 }
 
-export type ActiveView = "studio" | "preview3d" | "ar" | "shop";
+export type ActiveView = "studio" | "preview3d" | "ar" | "shop" | "about";

@@ -12,12 +12,12 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
+        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png', 'interkraft-logo-watermark.png'],
         manifest: {
           id: '/',
-          name: 'interkraft',
+          name: 'Interkraft Interiors',
           short_name: 'interkraft',
-          description: 'Mobile interior design & AR room staging studio with 3D preview and shopping links.',
+          description: 'Interkraft Interiors (Chennai & Tiruvallur, est. 2017) — Specialist: Ultimate Modern Furniture. Interior design studio, 3D preview & live AR placement.',
           theme_color: '#F7F6F3',
           background_color: '#F7F6F3',
           display: 'standalone',
