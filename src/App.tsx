@@ -266,13 +266,18 @@ export default function App() {
       {/* Compact Top App Bar (52px mobile / 64px desktop) */}
       <header className="shrink-0 relative z-30 bg-[#F7F6F3] border-b border-[#171614]/10 pt-safe">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-[52px] md:h-16 flex items-center justify-between gap-4 md:gap-8">
-          {/* Zone 1: Single-line Brand Wordmark */}
+          {/* Zone 1: Brand Logo */}
           <button
             type="button"
             onClick={() => setActiveView("studio")}
-            className="font-editorial text-[23px] sm:text-[26px] font-semibold tracking-tight text-[#171614] whitespace-nowrap shrink-0"
+            aria-label="Interkraft Interiors Home"
+            className="flex items-center shrink-0 focus:outline-none"
           >
-            interkraft
+            <img
+              src="/interkraft-logo.png"
+              alt="Interkraft Interiors"
+              className="h-9 sm:h-10 md:h-11 w-auto object-contain block"
+            />
           </button>
 
           {/* Zone 2: Desktop single-line nav links */}
