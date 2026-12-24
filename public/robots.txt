@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://interkraft.vaigaivalley.workers.dev/sitemap.xml

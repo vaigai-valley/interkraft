@@ -103,6 +103,39 @@ export default function App() {
 
   useEffect(() => {
     scrollContainerRef.current?.scrollTo({ top: 0 });
+    const viewMeta: Record<ActiveView, { title: string; description: string }> = {
+      studio: {
+        title: "Interkraft Interiors — Modern Furniture, Polycarbonate Sheets & AR Room Studio | Chennai",
+        description:
+          "Interkraft Interiors (est. 2017, Thirumullaivoyul, Chennai & Tiruvallur) — Specialist in ultimate modern furniture, polycarbonate sheets, roof panels, joinery, and construction materials. Preview spaces with our interactive 2D, 3D & live AR room design studio.",
+      },
+      preview3d: {
+        title: "3D Room Preview | Interkraft Interiors",
+        description:
+          "Explore your staged interior layout in an interactive 3D room preview powered by Interkraft Interiors.",
+      },
+      ar: {
+        title: "Live AR Camera Preview | Interkraft Interiors",
+        description:
+          "Visualize furniture placement directly in your space with the Interkraft Interiors live AR camera mode.",
+      },
+      shop: {
+        title: "Specification & Shop List | Interkraft Interiors",
+        description:
+          "Review dimensions, materials, estimated pricing, and sourcing links for your Interkraft Interiors room plan.",
+      },
+      about: {
+        title: "About Interkraft Interiors — Company Profile, Product Range & HSN Codes",
+        description:
+          "Founded by Mr. Natesa Achari Mohan in 2017 (GSTIN: 33AGNPM9834F1Z3), Interkraft Interiors manufactures polycarbonate sheets, roof panels, joinery, panels/boards/tiles, glassware, hardware fasteners, and plastic sheets in Tiruvallur & Chennai, Tamil Nadu.",
+      },
+    };
+    const meta = viewMeta[activeView];
+    document.title = meta.title;
+    const descTag = document.querySelector('meta[name="description"]');
+    if (descTag) {
+      descTag.setAttribute("content", meta.description);
+    }
   }, [activeView]);
 
   const activeConcept = useMemo(
